@@ -112,5 +112,10 @@
     "createdDate": "2026-11-25",
     "tokensTotal": 43000,
     "totalUsageRmb": "0.20"
+  },
+  "animations/MiniMax-MiniMax-M4.html": {
+    "createdDate": "2026-12-05",
+    "tokensTotal": 696000,
+    "totalUsage": "0.26"
   }
 }

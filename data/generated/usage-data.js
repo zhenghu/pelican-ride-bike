@@ -7,7 +7,7 @@ window.PELICAN_USAGE = {
   "exchangeRateSource": {
     "source": "European Central Bank reference exchange rates",
     "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
-    "retrievedAt": "2026-11-20T10:58:57Z",
+    "retrievedAt": "2026-12-05T21:42:08Z",
     "rates": {
       "2026-09-16": {
         "usdPerEur": "1.1537",
@@ -56,6 +56,10 @@ window.PELICAN_USAGE = {
       "2026-11-19": {
         "usdPerEur": "1.0992",
         "cnyPerEur": "7.328"
+      },
+      "2026-12-04": {
+        "usdPerEur": "1.0801",
+        "cnyPerEur": "7.2049"
       }
     }
   },
@@ -341,6 +345,17 @@ window.PELICAN_USAGE = {
       "fxDate": null,
       "usdToCny": null,
       "fxFallback": false
+    },
+    "animations/MiniMax-MiniMax-M4.html": {
+      "sourceModel": null,
+      "mappingStatus": "user-provided",
+      "createdDate": "2026-12-05",
+      "tokensTotal": 696000,
+      "totalUsage": "0.26",
+      "totalUsageRmb": "1.734352374780112952504397741",
+      "fxDate": "2026-12-04",
+      "usdToCny": "6.670586056846588278863068234",
+      "fxFallback": true
     },
     "animations/MistralAI-MistralLarge-4.html": {
       "sourceModel": null,
