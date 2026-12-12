@@ -122,5 +122,10 @@
     "createdDate": "2026-12-11",
     "tokensTotal": 86000,
     "totalUsage": "0.23"
+  },
+  "animations/OpenAI-GPTAstra-6.3.html": {
+    "createdDate": "2026-12-12",
+    "tokensTotal": 379000,
+    "totalUsage": "2.54"
   }
 }
