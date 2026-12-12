@@ -442,6 +442,17 @@ window.PELICAN_USAGE = {
       "fxFallback": true,
       "note": "用户提供本动画实际用量：686K tokens（686,000），费用 7.21 美元。"
     },
+    "animations/OpenAI-GPTAstra-6.3.html": {
+      "sourceModel": null,
+      "mappingStatus": "user-provided",
+      "createdDate": "2026-12-12",
+      "tokensTotal": 379000,
+      "totalUsage": "2.54",
+      "totalUsageRmb": "16.96870240295748613678373383",
+      "fxDate": "2026-12-11",
+      "usdToCny": "6.680591497227356746765249538",
+      "fxFallback": true
+    },
     "animations/OpenAI-GPTAstra-6.html": {
       "sourceModel": "GPT-6 Astra",
       "mappingStatus": "confirmed-alias",
