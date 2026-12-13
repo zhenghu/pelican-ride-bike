@@ -28,5 +28,6 @@
   "animations/SpaceBunny.html": "animations/Unknown-SpaceBunny-Unknown.html",
   "animations/Superbunny.html": "animations/Unknown-SpaceBunny-Unknown.html",
   "animations/MiniMax-M4.html": "animations/MiniMax-MiniMax-M4.html",
-  "animations/gpt-6.3-astra.html": "animations/OpenAI-GPTAstra-6.3.html"
+  "animations/gpt-6.3-astra.html": "animations/OpenAI-GPTAstra-6.3.html",
+  "animations/gemini-4-neon.html": "animations/Google-GeminiNeon-4.html"
 }

@@ -294,6 +294,17 @@ window.PELICAN_USAGE = {
       "fxFallback": true,
       "note": "用户提供本动画实际用量：13.7M tokens（13,700,000），费用 3.71 美元。"
     },
+    "animations/Google-GeminiNeon-4.html": {
+      "sourceModel": null,
+      "mappingStatus": "user-provided",
+      "createdDate": "2026-12-13",
+      "tokensTotal": 195000,
+      "totalUsage": "0.86",
+      "totalUsageRmb": "5.745308687615526802218114603",
+      "fxDate": "2026-12-11",
+      "usdToCny": "6.680591497227356746765249538",
+      "fxFallback": true
+    },
     "animations/Huawei-OpenPangu-2.1.html": {
       "sourceModel": null,
       "mappingStatus": "user-provided",
