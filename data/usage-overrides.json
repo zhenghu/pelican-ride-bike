@@ -127,5 +127,10 @@
     "createdDate": "2026-12-12",
     "tokensTotal": 379000,
     "totalUsage": "2.54"
+  },
+  "animations/Google-GeminiNeon-4.html": {
+    "createdDate": "2026-12-13",
+    "tokensTotal": 195000,
+    "totalUsage": "0.86"
   }
 }
