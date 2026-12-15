@@ -7,7 +7,7 @@ window.PELICAN_USAGE = {
   "exchangeRateSource": {
     "source": "European Central Bank reference exchange rates",
     "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
-    "retrievedAt": "2026-12-11T18:24:17Z",
+    "retrievedAt": "2026-12-15T16:41:45Z",
     "rates": {
       "2026-09-16": {
         "usdPerEur": "1.1537",
@@ -64,6 +64,10 @@ window.PELICAN_USAGE = {
       "2026-12-11": {
         "usdPerEur": "1.082",
         "cnyPerEur": "7.2284"
+      },
+      "2026-12-15": {
+        "usdPerEur": "1.0733",
+        "cnyPerEur": "7.1896"
       }
     }
   },
@@ -233,6 +237,17 @@ window.PELICAN_USAGE = {
       "fxFallback": true,
       "estimated": true,
       "note": "估算值（截至记录时共 52 轮 LLM 调用）：输入约 6,437,000（首轮实测 promptTokens 49,028，其后按每轮新增上下文累加），输出约 93,000（HTML、工具调用与推理文本）；模型 DeepSeek V4.1 Flash 1017 经 OpenRouter 路由，按本地 DeepSeek V4.1 Flash 记录折算的混合单价（约 $0.0523/M tokens）估算，非实际账单。"
+    },
+    "animations/DeepSeek-DeepSeekFlash-4.1-1214.html": {
+      "sourceModel": null,
+      "mappingStatus": "user-provided",
+      "createdDate": "2026-12-15",
+      "tokensTotal": 842000,
+      "totalUsage": "0.0628",
+      "totalUsageRmb": "0.4206716481878319202459703718",
+      "fxDate": "2026-12-15",
+      "usdToCny": "6.698593124010062424298891270",
+      "fxFallback": false
     },
     "animations/DeepSeek-DeepSeekFlash-4.1.html": {
       "sourceModel": "DeepSeek V4.1 Flash",
