@@ -301,6 +301,17 @@ window.PELICAN_USAGE = {
       "estimated": true,
       "note": "估算值（截至记录快照共 37 轮 LLM 调用）：Copilot 会话日志实测累计输入 4,257,645、输出 28,218（含推理 1,244），上报缓存读写为 0；模型 Google Gemini 4 Carbon 经 OpenRouter BYOK 路由，按 OpenRouter 公开单价（输入 $2/M、输出 $10/M）折算无缓存上限约 $8.80，若上游命中隐式缓存则实际账单更低，非实际账单。"
     },
+    "animations/Google-GeminiHelium-Unknown.html": {
+      "sourceModel": null,
+      "mappingStatus": "user-provided",
+      "createdDate": "2026-12-21",
+      "tokensTotal": 133000,
+      "totalUsage": "0.32",
+      "totalUsageRmb": "2.145201793721973094170403588",
+      "fxDate": "2026-12-18",
+      "usdToCny": "6.703755605381165919282511211",
+      "fxFallback": true
+    },
     "animations/Google-GeminiHydrogen-4.html": {
       "sourceModel": null,
       "mappingStatus": "user-provided",

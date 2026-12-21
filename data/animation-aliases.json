@@ -31,5 +31,6 @@
   "animations/gpt-6.3-astra.html": "animations/OpenAI-GPTAstra-6.3.html",
   "animations/gemini-4-neon.html": "animations/Google-GeminiNeon-4.html",
   "animations/deepseek-v4.1-flash-1214.html": "animations/DeepSeek-DeepSeekFlash-4.1-1214.html",
-  "animations/MistralAI-Mistral5-Flash.html": "animations/MistralAI-MistralFlash-5.html"
+  "animations/MistralAI-Mistral5-Flash.html": "animations/MistralAI-MistralFlash-5.html",
+  "animations/Google-GeminiHelium.html": "animations/Google-GeminiHelium-Unknown.html"
 }

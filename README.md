@@ -1,6 +1,6 @@
 # Pelican Bicycle
 
-50 个鹈鹕骑自行车动画版本的本地预览与对比入口。原始 HTML 集中放在 `animations/` 文件夹中，入口 `index.html` 保留在项目根目录。
+51 个鹈鹕骑自行车动画版本的本地预览与对比入口。原始 HTML 集中放在 `animations/` 文件夹中，入口 `index.html` 保留在项目根目录。
 
 直接打开 `index.html` 即可使用，不需要安装依赖。也可以在目录中运行：
 
@@ -10,7 +10,7 @@ python3 -m http.server 18777 --bind 127.0.0.1
 
 访问 <http://127.0.0.1:18777>。
 
-“全部动画”页面位于 `pages/gallery.html`，可从顶部导航进入，或访问 <http://127.0.0.1:18777/pages/gallery.html>。它在同一页以响应式网格加载全部 50 个动画，每个作品独立播放，并提供原页和放大查看入口。新作品更新目录后也会自动出现在该页面。
+“全部动画”页面位于 `pages/gallery.html`，可从顶部导航进入，或访问 <http://127.0.0.1:18777/pages/gallery.html>。它在同一页以响应式网格加载全部 51 个动画，每个作品独立播放，并提供原页和放大查看入口。新作品更新目录后也会自动出现在该页面。
 
 独立“质量排名”页面位于 `pages/ranking.html`，集中展示全部作品的名次、评语、创建日期与用量，支持名称和旧名称搜索；筛选后保留全站名次。点击作品可进入单版预览，“用量依据”可展开来源与估算说明。它与首页、总览页共用同一份排名目录，后续更新同步生效。
 
@@ -29,7 +29,7 @@ python3 -m http.server 18777 --bind 127.0.0.1
 ```text
 index.html                  预览与对比入口
 README.md                   项目说明
-animations/                 50 个原始动画
+animations/                 51 个原始动画
 pages/                      全部动画与质量排名页面
 assets/css/                 页面样式
 assets/js/                  页面交互与用量展示脚本
@@ -45,7 +45,7 @@ Git 元数据仍在隐藏的 `.git/` 目录。根目录仅保留 `index.html` �
 
 文件名与页面显示名称统一为 `公司名-模型名-版本号.html`，例如 `OpenAI-GPTSolPro-5.6.html`、`Anthropic-ClaudeFable-5.1.html`。页面显示文件名去掉 `.html` 后的名称；原页浏览器标题也使用同一名称。型号中的系列和变体保留在模型名中，Kimi 的版本沿用 K3。
 
-Amazon、Poolside、Mistral 的具体模型和版本，以及 IBM Granite、NVIDIA Nemotron 的版本未在原始资料中注明，暂用 `Unknown`，不根据当前产品列表推断作品使用的版本。SpaceBunny 的公司和版本同样未注明，使用 `Unknown-SpaceBunny-Unknown.html`。补全后需同步创建日期、用量映射和别名。
+Amazon、Poolside、Mistral 的具体模型和版本，以及 IBM Granite、NVIDIA Nemotron、Google Gemini Helium 的版本未在原始资料中注明，暂用 `Unknown`，不根据当前产品列表推断作品使用的版本。SpaceBunny 的公司和版本同样未注明，使用 `Unknown-SpaceBunny-Unknown.html`。补全后需同步创建日期、用量映射和别名。
 
 `data/animation-aliases.json` 保存旧文件名到新文件名的映射，供旧预览链接和旧名称搜索使用。直接指向原始 HTML 文件的链接需采用新路径。
 
