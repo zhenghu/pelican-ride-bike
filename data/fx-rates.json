@@ -1,7 +1,7 @@
 {
   "source": "European Central Bank reference exchange rates",
   "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
-  "retrievedAt": "2026-12-15T16:41:45Z",
+  "retrievedAt": "2026-12-21T09:05:13Z",
   "rates": {
     "2026-09-16": {
       "usdPerEur": "1.1537",
@@ -62,6 +62,10 @@
     "2026-12-15": {
       "usdPerEur": "1.0733",
       "cnyPerEur": "7.1896"
+    },
+    "2026-12-18": {
+      "usdPerEur": "1.0704",
+      "cnyPerEur": "7.1757"
     }
   }
 }
