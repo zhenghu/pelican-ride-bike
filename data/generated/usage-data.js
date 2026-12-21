@@ -426,6 +426,17 @@ window.PELICAN_USAGE = {
       "estimated": true,
       "note": "估算值（28轮LLM调用）：输入约420,000（28轮×平均15k上下文），输出约22,000（HTML+工具调用+文本）；模型Mistral Large 4经OpenRouter路由，按公开价格$2/M输入+$6/M输出估算，非实际账单。"
     },
+    "animations/MistralAI-MistralNano-5.html": {
+      "sourceModel": null,
+      "mappingStatus": "user-provided",
+      "createdDate": "2026-12-21",
+      "tokensTotal": 125000,
+      "totalUsage": "0.00378",
+      "totalUsageRmb": "0.02534019618834080717488789238",
+      "fxDate": "2026-12-18",
+      "usdToCny": "6.703755605381165919282511211",
+      "fxFallback": true
+    },
     "animations/MistralAI-Unknown-Unknown.html": {
       "sourceModel": null,
       "mappingStatus": "unmatched",
