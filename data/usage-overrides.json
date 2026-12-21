@@ -142,5 +142,10 @@
     "createdDate": "2026-12-21",
     "tokensTotal": 119000,
     "totalUsage": "0.0047"
+  },
+  "animations/MistralAI-MistralNano-5.html": {
+    "createdDate": "2026-12-21",
+    "tokensTotal": 125000,
+    "totalUsage": "0.00378"
   }
 }
