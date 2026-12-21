@@ -147,5 +147,10 @@
     "createdDate": "2026-12-21",
     "tokensTotal": 125000,
     "totalUsage": "0.00378"
+  },
+  "animations/Google-GeminiHelium-Unknown.html": {
+    "createdDate": "2026-12-21",
+    "tokensTotal": 133000,
+    "totalUsage": "0.32"
   }
 }
