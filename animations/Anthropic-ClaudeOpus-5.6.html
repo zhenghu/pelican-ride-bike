@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic-ClaudeOpus-5.6 · 鹈鹕骑自行车</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #17364a;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .stage {
+    position: relative;
+    width: min(96vw, calc(94vh * 1000 / 600));
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+  }
+  svg { display: block; width: 100%; height: auto; }
+  button {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .8);
+    color: #22384a;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover { background: #fff; }
+  button:focus-visible { outline: 3px solid #e4572e; outline-offset: 2px; }
+  @media (max-width: 400px), (max-height: 250px) {
+    button { top: 8px; right: 8px; padding-inline: 8px; }
+  }
+
+  .outline { stroke: #2b3a4a; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .frame { fill: none; stroke: #e4572e; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div class="stage">
+<svg viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">鹈鹕骑自行车</title>
+  <desc id="desc">一只围着红围巾的白色鹈鹕在海边公路上骑着橙红色自行车。</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc9ee"/>
+      <stop offset="1" stop-color="#fdeccb"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f9fc4"/>
+      <stop offset="1" stop-color="#7fd3d6"/>
+    </linearGradient>
+    <linearGradient id="bill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7b733"/>
+      <stop offset="1" stop-color="#f28c38"/>
+    </linearGradient>
+    <linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc857"/>
+      <stop offset="1" stop-color="#f59a3c"/>
+    </linearGradient>
+    <linearGradient id="plumage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe8ee"/>
+    </linearGradient>
+
+    <g id="cloud" fill="#fff">
+      <ellipse cx="0" cy="0" rx="58" ry="17"/>
+      <circle cx="-22" cy="-12" r="20"/>
+      <circle cx="10" cy="-19" r="27"/>
+      <circle cx="35" cy="-7" r="16"/>
+    </g>
+
+    <g id="palm">
+      <path d="M-7 0 C-4 -50 0 -100 14 -140 L22 -138 C10 -98 8 -50 9 0Z" fill="#a9764a"/>
+      <g fill="#3f9b64">
+        <path d="M18 -140 C-10 -170 -45 -165 -62 -135 C-38 -148 -12 -146 18 -140Z"/>
+        <path d="M18 -140 C45 -172 82 -166 98 -134 C74 -148 48 -146 18 -140Z"/>
+        <path d="M18 -140 C-5 -138 -34 -122 -38 -90 C-22 -112 -4 -124 18 -140Z"/>
+      </g>
+      <g fill="#2f8353">
+        <path d="M18 -140 C42 -138 70 -120 74 -88 C58 -110 40 -124 18 -140Z"/>
+        <path d="M18 -140 C6 -168 14 -192 40 -200 C28 -180 28 -160 18 -140Z"/>
+      </g>
+      <circle cx="13" cy="-134" r="6" fill="#7a4e2c"/>
+      <circle cx="24" cy="-133" r="6" fill="#8b5a34"/>
+    </g>
+
+    <g id="tuft" class="line" stroke="#5a9a55" stroke-width="4">
+      <path d="M0 0 Q-4 -14 -13 -20 M2 0 Q2 -16 1 -27 M4 0 Q8 -14 17 -19"/>
+    </g>
+
+    <g id="wheel">
+      <circle r="85" fill="none" stroke="#26323e" stroke-width="10"/>
+      <circle r="77" fill="none" stroke="#c9d3da" stroke-width="4"/>
+      <g stroke="#94a3ae" stroke-width="1.8">
+        <path d="M-76 0H76 M0 -76V76"/>
+        <path d="M-76 0H76 M0 -76V76" transform="rotate(22.5)"/>
+        <path d="M-76 0H76 M0 -76V76" transform="rotate(45)"/>
+        <path d="M-76 0H76 M0 -76V76" transform="rotate(67.5)"/>
+      </g>
+      <rect x="-7" y="-60" width="14" height="8" rx="3" fill="#ffb703"/>
+      <circle r="8" fill="#53626e"/>
+    </g>
+
+    <g id="foot">
+      <rect x="-15" y="-4" width="30" height="8" rx="3" fill="#26323e"/>
+      <path d="M-13 -15 Q-8 -22 -2 -18 L31 -9 Q36 -4 30 -4 L-12 -4 Q-18 -8 -13 -15Z" fill="#f28c38" class="outline"/>
+      <path d="M0 -14 L20 -6 M-4 -12 L6 -6" class="line" stroke="#b85f1c" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1000" height="600" fill="url(#sky)"/>
+  <circle cx="165" cy="115" r="75" fill="#fff3c4" opacity=".5"/>
+  <circle cx="165" cy="115" r="48" fill="#ffe08a"/>
+
+  <g data-parallax="0.04">
+    <g id="clouds" opacity=".9">
+      <use href="#cloud" x="110" y="205"/>
+      <use href="#cloud" transform="translate(400 85) scale(1.25)"/>
+      <use href="#cloud" transform="translate(690 210) scale(.8)"/>
+      <use href="#cloud" transform="translate(880 120) scale(1.1)"/>
+    </g>
+    <use href="#clouds" x="1000"/>
+  </g>
+
+  <g data-parallax="0.07">
+    <path id="hills" fill="#8fb9c4" d="M0 335 V312 C70 300 110 262 180 262 C250 262 280 314 370 314 C460 314 500 278 570 278 C640 278 690 316 780 316 C870 316 920 312 1000 312 V335Z"/>
+    <use href="#hills" x="1000"/>
+  </g>
+
+  <rect y="330" width="1000" height="90" fill="url(#sea)"/>
+  <g class="line" stroke="#fff" stroke-width="2.5" opacity=".55">
+    <path data-dash="0.10" d="M0 350H1000" stroke-dasharray="30 95"/>
+    <path data-dash="0.14" d="M0 370H1000" stroke-dasharray="48 122"/>
+    <path data-dash="0.19" d="M0 391H1000" stroke-dasharray="66 134"/>
+  </g>
+
+  <g data-parallax="0.12">
+    <g id="boat">
+      <path d="M760 352 H826 L814 366 H772Z" fill="#9b4a3a"/>
+      <path d="M792 349 V296 L824 345Z" fill="#fff"/>
+      <path d="M788 349 V306 L766 345Z" fill="#ffd9a0"/>
+    </g>
+    <use href="#boat" x="1000"/>
+  </g>
+
+  <path d="M0 412 Q250 400 500 412 T1000 412 V480 H0Z" fill="#f3dba6"/>
+  <g data-parallax="0.4">
+    <g id="palms">
+      <use href="#palm" x="130" y="456"/>
+      <use href="#palm" transform="translate(245 450) scale(.75)"/>
+      <use href="#palm" transform="translate(720 456) scale(1.1)"/>
+      <ellipse cx="440" cy="452" rx="26" ry="10" fill="#c9b48a"/>
+      <ellipse cx="880" cy="450" rx="18" ry="8" fill="#c9b48a"/>
+    </g>
+    <use href="#palms" x="1000"/>
+  </g>
+
+  <!-- 公路 -->
+  <rect y="465" width="1000" height="100" fill="#5f6b76"/>
+  <rect y="465" width="1000" height="5" fill="#e9edf0"/>
+  <path data-dash="1" d="M0 532H1000" stroke="#ffe08a" stroke-width="6" stroke-dasharray="70 55"/>
+  <rect y="562" width="1000" height="38" fill="#86c06c"/>
+
+  <ellipse cx="500" cy="502" rx="235" ry="9" fill="#1c2630" opacity=".3"/>
+
+  <!-- 速度线 -->
+  <g class="line" stroke="#fff" stroke-width="4" opacity=".6">
+    <path data-dash="1.2" d="M70 235H270" stroke-dasharray="55 260"/>
+    <path data-dash="1.2" d="M40 300H255" stroke-dasharray="80 290"/>
+    <path data-dash="1.2" d="M90 365H245" stroke-dasharray="40 235"/>
+  </g>
+
+  <!-- 远侧的腿 -->
+  <g>
+    <path id="farCrank" class="line" stroke="#53626e" stroke-width="8"/>
+    <path id="farShin" class="line" stroke="#c9702a" stroke-width="9"/>
+    <path id="farThighEdge" class="line" stroke="#2b3a4a" stroke-width="25"/>
+    <path id="farThigh" class="line" stroke="#c3d0d9" stroke-width="19"/>
+    <use id="farFoot" href="#foot"/>
+  </g>
+
+  <!-- 自行车 -->
+  <g transform="translate(360 410)"><use class="wheel" href="#wheel"/></g>
+  <g transform="translate(640 410)"><use class="wheel" href="#wheel"/></g>
+
+  <path id="chain" class="line" stroke="#36434f" stroke-width="4" style="stroke-linecap:butt" stroke-dasharray="6 3"
+        d="M480 393 L360 399 A11 11 0 0 0 360 421 L480 437 A22 22 0 0 0 480 393"/>
+
+  <path class="frame" stroke-width="7" d="M480 415 L360 410 L444 304"/>
+  <path class="frame" d="M480 415 L444 304 L603 291 M480 415 L608 308"/>
+  <path class="frame" d="M610 316 Q620 362 640 410"/>
+  <path class="line" stroke="#b93f1c" stroke-width="13" d="M599 277 L610 316"/>
+  <path class="line" stroke="#53626e" stroke-width="7" d="M444 304 L438 286 M599 275 L594 254 L626 248"/>
+  <path class="outline" fill="#5b3a29" d="M396 281 Q402 275 430 279 L478 281 Q486 285 476 289 L436 292 Q402 297 396 281Z"/>
+  <circle cx="360" cy="410" r="7" fill="#36434f"/>
+  <circle cx="640" cy="410" r="7" fill="#36434f"/>
+
+  <!-- 鹈鹕身体 -->
+  <g class="rider">
+    <path class="outline" fill="#e8eff3" d="M382 200 Q340 194 300 200 Q306 212 318 217 Q302 222 292 232 Q308 240 322 239 Q312 248 308 258 Q345 266 384 256Z"/>
+    <path class="line" stroke="#2b3a4a" stroke-width="42" d="M520 205 C590 190 590 150 565 125 C545 100 555 70 590 68"/>
+    <path class="outline" fill="url(#plumage)" d="M345 225 C365 180 430 150 500 160 C550 167 572 200 556 235 C540 270 480 288 430 280 C390 274 360 255 345 225Z"/>
+    <path class="line" stroke="#fff" stroke-width="36" d="M520 205 C590 190 590 150 565 125 C545 100 555 70 590 68"/>
+  </g>
+
+  <!-- 近侧的腿 -->
+  <g>
+    <g id="ring" transform="translate(480 415)">
+      <circle r="22" fill="none" stroke="#36434f" stroke-width="5"/>
+      <path d="M-20 0H20 M0 -20V20" stroke="#36434f" stroke-width="4"/>
+    </g>
+    <path id="nearCrank" class="line" stroke="#7d8c98" stroke-width="9"/>
+    <circle cx="480" cy="415" r="7" fill="#26323e"/>
+    <path id="nearShinEdge" class="line" stroke="#2b3a4a" stroke-width="15"/>
+    <path id="nearShin" class="line" stroke="#f28c38" stroke-width="9"/>
+    <path id="nearThighEdge" class="line" stroke="#2b3a4a" stroke-width="29"/>
+    <path id="nearThigh" class="line" stroke="#f4f8fa" stroke-width="23"/>
+    <use id="nearFoot" href="#foot"/>
+  </g>
+
+  <!-- 翅膀、围巾和头 -->
+  <g class="rider">
+    <circle cx="465" cy="250" r="18" fill="#f1f5f8"/>
+    <path class="outline" fill="#36434f" d="M452 228 C480 276 560 288 624 258 L604 236 L480 208Z"/>
+    <path class="outline" fill="url(#plumage)" d="M432 200 C452 170 518 172 545 203 C565 226 592 238 624 239 C634 243 632 256 621 257 C570 262 515 262 478 244 C450 231 430 218 432 200Z"/>
+    <path class="line" stroke="#a9bac6" stroke-width="2.5" d="M462 217 Q495 240 540 243 M485 206 Q515 229 562 236 M505 195 Q528 214 556 224"/>
+
+    <path id="scarfBack" class="line" stroke="#9e1f30" stroke-width="12" style="stroke-linecap:butt"/>
+    <path id="scarfFront" class="line" stroke="#d62f45" stroke-width="13" style="stroke-linecap:butt"/>
+    <path class="line" stroke="#d62f45" stroke-width="15" d="M560 152 Q581 154 597 140"/>
+
+    <g id="head">
+      <path class="outline" fill="#fff" d="M580 54 Q560 44 540 48 Q549 54 553 60 Q540 61 531 69 Q548 74 568 74Z"/>
+      <ellipse class="outline" cx="597" cy="75" rx="33" ry="27" fill="#fff"/>
+      <circle cx="580" cy="88" r="18" fill="#fff"/>
+      <g id="pouchShape">
+        <path class="outline" fill="url(#pouch)" d="M615 86 C665 90 720 101 768 112 C742 142 692 166 652 151 C626 141 610 115 615 86Z"/>
+        <path class="line" stroke="#d97b26" stroke-width="2" opacity=".7" d="M636 104 Q648 130 676 141 M664 107 Q680 126 704 131"/>
+      </g>
+      <path class="outline" fill="url(#bill)" d="M618 60 C662 64 722 83 776 103 Q785 110 778 120 Q773 118 768 112 C720 101 665 93 616 89 Q626 74 618 60Z"/>
+      <ellipse cx="609" cy="69" rx="13" ry="11" fill="#ffd27a"/>
+      <ellipse id="eye" cx="610" cy="69" rx="6" ry="6.5" fill="#1c2630"/>
+      <circle id="glint" cx="612.5" cy="66.5" r="2" fill="#fff"/>
+    </g>
+  </g>
+
+  <!-- 前景草丛 -->
+  <g data-parallax="1.25">
+    <g id="grass">
+      <use href="#tuft" x="60" y="590"/>
+      <use href="#tuft" x="215" y="582"/>
+      <use href="#tuft" x="390" y="594"/>
+      <use href="#tuft" x="560" y="584"/>
+      <use href="#tuft" x="735" y="592"/>
+      <use href="#tuft" x="915" y="583"/>
+      <g fill="#fff"><circle cx="140" cy="584" r="5"/><circle cx="480" cy="580" r="5"/><circle cx="830" cy="586" r="5"/></g>
+      <g fill="#ffd166"><circle cx="300" cy="588" r="5"/><circle cx="650" cy="581" r="5"/></g>
+    </g>
+    <use href="#grass" x="1000"/>
+  </g>
+</svg>
+<button id="toggle" type="button">暂停</button>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+
+  const HUB = { x: 480, y: 415 };
+  const CRANK = 34;
+  const THIGH = 90;
+  const SHIN = 104;
+  const WHEEL_RADIUS = 90;
+  const GEAR = 2;
+  const CADENCE = Math.PI;
+  const TILE = 1000;
+  const DEG = 180 / Math.PI;
+
+  const wheels = all('.wheel');
+  const riders = all('.rider');
+  const layers = all('[data-parallax]').map(el => ({ el, rate: +el.dataset.parallax }));
+  const dashes = all('[data-dash]').map(el => ({ el, rate: +el.dataset.dash }));
+
+  const setLine = (id, a, b) => {
+    const el = $(id);
+    if (el) el.setAttribute('d', `M${a.x} ${a.y}L${b.x} ${b.y}`);
+  };
+
+  // 双关节反向运动学：由髋部和脚踝位置求出向前弯曲的膝盖位置。
+  function solveKnee(hip, ankle) {
+    const dx = ankle.x - hip.x;
+    const dy = ankle.y - hip.y;
+    const d = Math.min(Math.hypot(dx, dy), THIGH + SHIN - 0.1);
+    const bend = Math.acos((THIGH ** 2 + d ** 2 - SHIN ** 2) / (2 * THIGH * d));
+    const angle = Math.atan2(dy, dx) - bend;
+    return { x: hip.x + THIGH * Math.cos(angle), y: hip.y + THIGH * Math.sin(angle) };
+  }
+
+  function drawLeg(side, hip, angle) {
+    const pedal = {
+      x: HUB.x + CRANK * Math.cos(angle),
+      y: HUB.y + CRANK * Math.sin(angle)
+    };
+    const tilt = 0.12 + 0.2 * Math.sin(angle - 0.6);
+    const c = Math.cos(tilt);
+    const s = Math.sin(tilt);
+    const ankle = { x: pedal.x - 8 * c + 15 * s, y: pedal.y - 8 * s - 15 * c };
+    const knee = solveKnee(hip, ankle);
+
+    setLine(side + 'Crank', HUB, pedal);
+    setLine(side + 'ShinEdge', knee, ankle);
+    setLine(side + 'Shin', knee, ankle);
+    setLine(side + 'ThighEdge', hip, knee);
+    setLine(side + 'Thigh', hip, knee);
+    $(side + 'Foot').setAttribute('transform', `translate(${pedal.x} ${pedal.y}) rotate(${tilt * DEG})`);
+  }
+
+  function drawScarf(id, time, phase, lift, length) {
+    let d = 'M564 151';
+    for (let i = 1; i <= 14; i++) {
+      const x = 564 - i * length;
+      const y = 151 - i * lift + Math.sin(time * 9 - i * 0.5 + phase) * i * 0.85;
+      d += `L${x} ${y}`;
+    }
+    $(id).setAttribute('d', d);
+  }
+
+  function render(time) {
+    const crank = 0.6 + time * CADENCE;
+    const wheel = crank * GEAR;
+    const distance = wheel * WHEEL_RADIUS;
+    const bob = Math.sin(crank * 2) * 2;
+
+    wheels.forEach(el => el.setAttribute('transform', `rotate(${(wheel * DEG) % 360})`));
+    $('ring').setAttribute('transform', `translate(${HUB.x} ${HUB.y}) rotate(${(crank * DEG) % 360})`);
+    $('chain').setAttribute('stroke-dashoffset', (crank * 22) % 9);
+
+    layers.forEach(({ el, rate }) => el.setAttribute('transform', `translate(${-(distance * rate) % TILE} 0)`));
+    dashes.forEach(({ el, rate }) => el.setAttribute('stroke-dashoffset', distance * rate));
+
+    riders.forEach(el => el.setAttribute('transform', `translate(0 ${bob})`));
+    drawLeg('far', { x: 478, y: 250 + bob }, crank + Math.PI);
+    drawLeg('near', { x: 465, y: 250 + bob }, crank);
+
+    $('head').setAttribute('transform', `rotate(${Math.sin(crank * 2 - 0.8) * 2.2} 570 105)`);
+    const sag = 1 + Math.sin(crank * 2 - 1.8) * 0.07;
+    $('pouchShape').setAttribute('transform', `translate(0 88) scale(1 ${sag}) translate(0 -88)`);
+
+    const blinking = time % 3.4 > 3.25;
+    $('eye').setAttribute('ry', blinking ? 0.9 : 6.5);
+    $('glint').setAttribute('opacity', blinking ? 0 : 1);
+
+    drawScarf('scarfBack', time, 1.3, 0.9, 6.4);
+    drawScarf('scarfFront', time, 0, 2.1, 7.6);
+  }
+
+  let time = 0;
+  let last = null;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function frame(now) {
+    if (!playing) return;
+    if (last !== null) time += Math.min((now - last) / 1000, 0.05);
+    last = now;
+    render(time);
+    requestAnimationFrame(frame);
+  }
+
+  function start() {
+    last = null;
+    requestAnimationFrame(frame);
+  }
+
+  const button = $('toggle');
+  const updateLabel = () => { button.textContent = playing ? '暂停' : '播放'; };
+  button.addEventListener('click', () => {
+    playing = !playing;
+    updateLabel();
+    if (playing) start();
+  });
+
+  updateLabel();
+  render(time);
+  if (playing) start();
+})();
+</script>
+</body>
+</html>

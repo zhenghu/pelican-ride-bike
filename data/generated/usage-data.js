@@ -7,7 +7,7 @@ window.PELICAN_USAGE = {
   "exchangeRateSource": {
     "source": "European Central Bank reference exchange rates",
     "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
-    "retrievedAt": "2026-12-21T09:05:13Z",
+    "retrievedAt": "2026-12-22T14:31:28Z",
     "rates": {
       "2026-09-16": {
         "usdPerEur": "1.1537",
@@ -72,6 +72,10 @@ window.PELICAN_USAGE = {
       "2026-12-18": {
         "usdPerEur": "1.0704",
         "cnyPerEur": "7.1757"
+      },
+      "2026-12-21": {
+        "usdPerEur": "1.0707",
+        "cnyPerEur": "7.1782"
       }
     }
   },
@@ -196,6 +200,17 @@ window.PELICAN_USAGE = {
       "usdToCny": "6.707387608447988782753483481",
       "fxFallback": false
     },
+    "animations/Anthropic-ClaudeOpus-5.6.html": {
+      "sourceModel": null,
+      "mappingStatus": "user-provided",
+      "createdDate": "2026-12-22",
+      "tokensTotal": 111000,
+      "totalUsage": "0.595",
+      "totalUsageRmb": "3.989006257588493508919398524",
+      "fxDate": "2026-12-21",
+      "usdToCny": "6.704212197627720183057812646",
+      "fxFallback": true
+    },
     "animations/Anthropic-ClaudeOpus-5.html": {
       "sourceModel": "Claude Opus 5",
       "mappingStatus": "matched",
@@ -307,10 +322,10 @@ window.PELICAN_USAGE = {
       "createdDate": "2026-12-21",
       "tokensTotal": 133000,
       "totalUsage": "0.32",
-      "totalUsageRmb": "2.145201793721973094170403588",
-      "fxDate": "2026-12-18",
-      "usdToCny": "6.703755605381165919282511211",
-      "fxFallback": true
+      "totalUsageRmb": "2.145347903240870458578500047",
+      "fxDate": "2026-12-21",
+      "usdToCny": "6.704212197627720183057812646",
+      "fxFallback": false
     },
     "animations/Google-GeminiHydrogen-4.html": {
       "sourceModel": null,
@@ -419,10 +434,10 @@ window.PELICAN_USAGE = {
       "createdDate": "2026-12-21",
       "tokensTotal": 119000,
       "totalUsage": "0.0047",
-      "totalUsageRmb": "0.03150765134529147982062780269",
-      "fxDate": "2026-12-18",
-      "usdToCny": "6.703755605381165919282511211",
-      "fxFallback": true
+      "totalUsageRmb": "0.03150979732885028486037171944",
+      "fxDate": "2026-12-21",
+      "usdToCny": "6.704212197627720183057812646",
+      "fxFallback": false
     },
     "animations/MistralAI-MistralLarge-4.html": {
       "sourceModel": null,
@@ -443,10 +458,10 @@ window.PELICAN_USAGE = {
       "createdDate": "2026-12-21",
       "tokensTotal": 125000,
       "totalUsage": "0.00378",
-      "totalUsageRmb": "0.02534019618834080717488789238",
-      "fxDate": "2026-12-18",
-      "usdToCny": "6.703755605381165919282511211",
-      "fxFallback": true
+      "totalUsageRmb": "0.02534192210703278229195853180",
+      "fxDate": "2026-12-21",
+      "usdToCny": "6.704212197627720183057812646",
+      "fxFallback": false
     },
     "animations/MistralAI-Unknown-Unknown.html": {
       "sourceModel": null,

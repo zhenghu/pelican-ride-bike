@@ -152,5 +152,10 @@
     "createdDate": "2026-12-21",
     "tokensTotal": 133000,
     "totalUsage": "0.32"
+  },
+  "animations/Anthropic-ClaudeOpus-5.6.html": {
+    "createdDate": "2026-12-22",
+    "tokensTotal": 111000,
+    "totalUsage": "0.595"
   }
 }
