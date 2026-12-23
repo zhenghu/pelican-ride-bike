@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按公司和模型系列浏览鹈鹕骑自行车作品，查看动画评分的变化，并排比较不同版本。">
+  <title>Pelican Bicycle · 模型演进</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=model-evolution-1">
+  <link rel="stylesheet" href="../assets/css/evolution.css?v=1">
+  <script src="../data/generated/models.js?v=quality-ranking-20261222" defer></script>
+  <script src="../data/generated/usage-data.js?v=usage-20261222" defer></script>
+  <script src="../assets/js/usage.js?v=cny-cost-1" defer></script>
+  <script src="../assets/js/preview.js?v=astra62-fit-1" defer></script>
+  <script src="../assets/js/evolution-data.js?v=1" defer></script>
+  <script src="../assets/js/evolution.js?v=1" defer></script>
+</head>
+<body>
+  <header class="topbar topbar-nav">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">P<span>↗</span></span><span>PELICAN <strong>BICYCLE</strong></span></a>
+    <span class="top-caption">动画观察室 <span class="divider">/</span> 模型演进</span>
+    <nav class="page-nav" aria-label="页面导航"><a href="../index.html">预览与对比</a><a href="gallery.html">全部动画</a><a href="ranking.html">质量排名</a><a href="evolution.html" aria-current="page">模型演进</a></nav>
+  </header>
+  <main class="evolution">
+    <header class="evolution-heading">
+      <div><p class="eyebrow">MODEL EVOLUTION</p><h1>模型演进</h1></div>
+      <div class="filters">
+        <label>公司<select id="company"></select></label>
+        <label>模型系列<select id="series"></select></label>
+      </div>
+    </header>
+    <noscript>请启用 JavaScript 以查看模型演进。</noscript>
+    <section id="trend" class="trend" aria-labelledby="trend-title" hidden>
+      <header class="trend-header">
+        <div class="trend-heading"><h2 id="trend-title">动画评分走势</h2><span id="range"></span></div>
+        <div id="metrics" class="segmented" role="group" aria-label="评分指标">
+          <button type="button" data-metric="score">综合分</button>
+          <button type="button" data-metric="motion">动作</button>
+          <button type="button" data-metric="visual">画面</button>
+          <button type="button" data-metric="detail">细节</button>
+        </div>
+      </header>
+      <div id="chart" class="chart">
+        <div class="chart-scale" aria-hidden="true"><span></span><span></span><span>0</span></div>
+        <svg class="plot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tint" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="currentColor" stop-opacity=".16"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path id="area" fill="url(#tint)"/>
+          <path id="curve" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div id="points" class="points" role="group" aria-label="按动画创建日期选择画面 B"></div>
+      </div>
+      <div class="chart-note">
+        <span>按动画创建日期排列，同日按名称排序。</span><span>点选版本切换 B，选中 A 可交换两版。</span>
+      </div>
+    </section>
+    <p id="one-work" hidden>目前只收录了这一部作品，暂时无法对比。</p>
+    <section aria-label="作品对比">
+      <div class="compare-bar" id="compare-bar" hidden>
+        <h2>版本对比</h2>
+        <p id="difference" role="status"></p>
+        <button type="button" class="quiet-button" id="reset-pair">对比首尾</button>
+        <button type="button" class="quiet-button" id="restart">同时重播</button>
+        <a id="compare-link">放大对比 ↗</a>
+      </div>
+      <div id="panels" class="previews"></div>
+    </section>
+    <footer class="workspace-footer">
+      <p>日期取自作品创建记录，模型发布时间可能不同。评分仅反映当前动画的表现。<a href="ranking.html">查看全站排名 →</a></p>
+      <span id="review-date"></span>
+    </footer>
+  </main>
+  <template id="panel-template">
+    <article class="preview-panel">
+      <header class="panel-header">
+        <span class="slot"></span>
+        <div class="panel-heading">
+          <div class="pick-field">
+            <span class="pick-label" aria-hidden="true"></span>
+            <select class="pick"></select>
+          </div>
+          <p class="work-meta"></p>
+        </div>
+        <a class="single-link">单版预览 ↗</a>
+      </header>
+      <div class="stage"></div>
+      <div class="scores"></div>
+      <p class="quality-review"></p>
+      <div class="usage"></div>
+    </article>
+  </template>
+</body>
+</html>
