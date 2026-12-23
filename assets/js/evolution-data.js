@@ -27,11 +27,13 @@
     const all = groups.get(company);
     const series = all.some(item => item.series === params.get('series')) ? params.get('series') : '';
     const items = series ? all.filter(item => item.series === series) : all;
+    // Keep the chart chronological while the comparison grid follows the global ranking.
+    const ranked = [...items].sort((a, b) => a.rank - b.rank);
     const metric = Object.hasOwn(metrics, params.get('metric')) ? params.get('metric') : 'score';
     const find = slot => items.find(item => item.file === params.get(slot));
     const a = find('a') || items[0];
     const b = find('b') || items[items.length - 1];
-    return { company, series, items, metric, a, b: b !== a ? b : items.findLast(item => item !== a) };
+    return { company, series, items, ranked, metric, a, b: b !== a ? b : items.findLast(item => item !== a) };
   }
 
   function choose(state, slot, file) {
