@@ -5,7 +5,7 @@
   padding: 32px;
   font-variant-numeric: tabular-nums;
 }
-.evolution-heading, .trend-header, .trend-heading, .compare-bar, .chart-note, .filters {
+.evolution-heading, .trend-header, .trend-heading, .comparison-heading, .compare-bar, .chart-note, .filters {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -39,7 +39,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
 }
-.trend-heading span, .chart-note, #difference, #one-work { color: var(--muted); font-size: 13px; }
+.trend-heading span, .chart-note, #difference, #order { color: var(--muted); font-size: 13px; }
 .chart-note {
   padding-top: 12px;
   margin-top: 12px;
@@ -95,8 +95,8 @@
   gap: 5px;
   min-width: 0;
 }
-.point[data-slot=A], #panel-a { --marker: var(--blue); }
-.point[data-slot=B], #panel-b { --marker: var(--accent); }
+[data-slot=A], .pair-picker:first-child { --marker: var(--blue); }
+[data-slot=B], .pair-picker:nth-child(2) { --marker: var(--accent); }
 .point:hover, .point:focus-visible { background: #ffffff08; }
 .point::before, .point-value {
   position: absolute;
@@ -175,20 +175,38 @@
   justify-content: end;
   transform: none;
 }
-.compare-bar { margin: 24px 0 14px; gap: 12px; }
+.comparison-heading { margin: 24px 0 14px; }
+#order { margin-right: auto; }
+.compare-bar {
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
 #difference { margin: 0 auto 0 4px; }
 #compare-link, .evolution .workspace-footer a, .single-link:hover { color: var(--accent); }
 #compare-link { padding: 9px 0 9px 6px; font-size: 14px; }
-.evolution .panel-header { padding: 14px 18px; min-height: 0; }
-.slot {
-  display: grid;
+.pair-picker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 7px 10px 7px 7px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pair-picker:hover { border-color: var(--marker); }
+.slot, .work-meta::before {
+  display: inline-grid;
   place-items: center;
   background: var(--marker);
   color: #141921;
-  border-radius: 7px;
-  width: 30px;
-  height: 30px;
-  font-size: 15px;
+  border-radius: 4px;
+  width: 21px;
+  height: 21px;
+  font-size: 13px;
   font-weight: bold;
   flex: none;
 }
@@ -197,8 +215,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  width: fit-content;
-  max-width: 100%;
+  min-width: 0;
+  flex: 1;
+  justify-content: space-between;
   min-height: 24px;
   gap: 12px;
   font-weight: 600;
@@ -216,6 +235,20 @@
   flex: none;
 }
 .evolution .pick { position: absolute; inset: 0; height: 100%; padding: 0; opacity: 0; }
+.evolution .previews {
+  grid-template-columns: repeat(auto-fit, minmax(min(346px, 100%), 1fr));
+  gap: 18px;
+}
+.evolution .panel-header { padding: 14px 16px; gap: 10px; min-height: 0; }
+.evolution .preview-panel:is([data-slot=A], [data-slot=B]) { border-color: var(--marker); }
+.rank-number { color: var(--accent); font-weight: 600; font-size: 15px; }
+.work-meta { display: flex; align-items: center; gap: 6px; min-height: 18px; }
+.work-meta:is([data-slot=A], [data-slot=B])::before {
+  content: attr(data-slot);
+  width: 17px;
+  height: 17px;
+  font-size: 11px;
+}
 .single-link { color: var(--muted); font-size: 13px; padding: 8px 0; white-space: nowrap; }
 .scores { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 16px 16px 0; color: var(--muted); font-size: 13px; }
 .scores span:first-child { color: var(--accent); font-weight: 600; }
@@ -225,15 +258,14 @@
 .evolution .usage-source { margin-top: 4px; }
 .evolution .usage-metrics { margin-bottom: 14px; }
 .evolution .single-work { grid-template-columns: 1fr; max-width: 840px; margin: auto; }
-#one-work { text-align: center; margin: 30px 0 16px; }
-.single-work .slot, .single-work .pick-field::after { display: none; }
 .evolution .workspace-footer a { white-space: nowrap; }
 @supports (grid-template-rows: subgrid) {
-  @media (min-width: 851px) {
-    .evolution .previews:not(.single-work) { align-items: stretch; row-gap: 0; }
+  @media (min-width: 750px) {
+    .evolution .previews:not(.single-work) { align-items: stretch; }
     .evolution .previews:not(.single-work) .preview-panel {
       display: grid;
       grid-row: span 5;
+      row-gap: 0;
       grid-template-rows: subgrid;
       grid-template-columns: minmax(0, 1fr);
     }
@@ -243,7 +275,7 @@
   .evolution { padding-top: 22px; }
   .evolution-heading { margin-bottom: 18px; }
   .chart { --plot-height: 104px; }
-  .compare-bar { margin: 16px 0 10px; }
+  .comparison-heading { margin: 16px 0 10px; }
 }
 @media (min-width: 601px) {
   .compact .point { grid-template-columns: 90px minmax(0, 1fr) 42% 60px; min-height: 40px; }
@@ -260,7 +292,8 @@
 @media (max-width: 950px) {
   .filters label { width: 180px; }
   .evolution .panel-header { gap: 9px; padding: 12px; }
-  .pick-field { font-size: 14px; }
+  .pair-picker { flex: 1 1 calc(50% - 6px); }
+  #difference { margin-left: 0; }
 }
 @media (max-width: 680px) {
   .evolution { padding: 22px 16px; }
@@ -274,14 +307,23 @@
   .trend-heading { justify-content: space-between; }
   .trend .segmented button { flex: 1; padding: 8px 2px; }
   .chart-note { font-size: 12px; gap: 2px; }
-  .compare-bar { flex-wrap: wrap; gap: 10px; }
+  .comparison-heading { gap: 8px; flex-wrap: wrap; }
+  .comparison-heading .quiet-button { font-size: 13px; padding: 8px; }
+  .compare-bar { gap: 10px; }
+  .pair-picker { flex: 1 1 calc(50% - 5px); font-size: 12px; }
+  .pick-field { gap: 3px; }
   .compare-bar .quiet-button, #compare-link { font-size: 13px; padding: 9px 8px; }
-  #difference { flex-basis: calc(100% - 94px); }
+  #difference { font-size: 12px; }
   #compare-link { margin-left: auto; padding-inline: 0; }
 }
 @media (max-width: 400px) {
   .compact .point { column-gap: 6px; grid-template-columns: minmax(0, 1fr) 22% 52px; }
-  .evolution .panel-header { flex-wrap: wrap; }
-  .evolution .panel-heading { flex-basis: calc(100% - 44px); }
-  .single-link { margin-left: 39px; padding: 0; }
+  .comparison-heading { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+  .comparison-heading .quiet-button { grid-column: 2; grid-row: 1 / 3; }
+  .pair-picker { flex-basis: 100%; }
+  .evolution h3 { font-size: 14px; }
+  .single-link { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  #difference { flex-basis: 100%; }
 }

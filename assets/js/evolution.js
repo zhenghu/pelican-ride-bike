@@ -103,58 +103,57 @@
   }
   const stages = new ResizeObserver(entries => entries.forEach(entry => fit(entry.target)));
 
-  function createPanel(slot) {
-    const panel = $('panel-template').content.firstElementChild.cloneNode(true);
-    panel.id = 'panel-' + slot;
-    const letter = slot.toUpperCase();
-    panel.setAttribute('aria-label', '画面 ' + letter);
-    panel.querySelector('.slot').textContent = letter;
-    const pick = panel.querySelector('.pick');
-    pick.id = 'pick-' + slot;
-    pick.setAttribute('aria-label', '画面 ' + letter + ' 的模型版本');
-    pick.addEventListener('change', () => selectFile(slot, pick.value));
-    $('panels').append(panel);
-    stages.observe(panel.querySelector('.stage'));
+  function loadFrame(stage, model) {
+    const frame = document.createElement('iframe');
+    frame.title = model.name + ' 动画';
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.loading = 'lazy';
+    frame.src = '../' + model.file;
+    stage.replaceChildren(frame);
+    fit(stage);
   }
 
-  function renderPanel(slot, reload = false) {
-    const model = state[slot];
-    const panel = $('panel-' + slot);
-    const stage = panel.querySelector('.stage');
-    panel.hidden = !model;
-    if (!model) {
-      stage.replaceChildren();
-      delete stage.dataset.file;
-      return;
-    }
-    $('pick-' + slot).value = model.file;
-    if (!reload && stage.dataset.file === model.file) return;
-    panel.querySelector('.pick-label').textContent = model.name;
-    panel.querySelector('.work-meta').textContent = (model.date || '日期未记录') + ' · 全站排名 #' + model.rank;
-    panel.querySelector('.single-link').href = previewUrl(model);
+  function createPanel(model) {
+    const panel = $('panel-template').content.firstElementChild.cloneNode(true);
+    const rank = panel.querySelector('.rank-number');
+    rank.textContent = '#' + String(model.rank).padStart(2, '0');
+    rank.setAttribute('aria-label', '全站排名第 ' + model.rank + ' 名');
+    panel.querySelector('h3').textContent = model.name;
+    panel.querySelector('.work-meta').textContent = model.date || '日期未记录';
+    const link = panel.querySelector('.single-link');
+    link.href = previewUrl(model);
+    link.setAttribute('aria-label', '单版预览 ' + model.name);
     panel.querySelector('.quality-review').textContent = model.review;
     panel.querySelector('.scores').replaceChildren(...Object.entries(metrics).map(([field, label]) => {
       const score = document.createElement('span');
       score.textContent = label + ' ' + (field === 'score' ? model.score + ' / 100' : model.scores[field]);
       return score;
     }));
-    panel.querySelector('.usage').replaceChildren(window.PelicanUsage.createSummary(model.file));
-
-    const frame = document.createElement('iframe');
-    frame.title = model.name + ' 动画';
-    frame.setAttribute('sandbox', 'allow-scripts');
-    frame.src = '../' + model.file;
+    panel.querySelector('.usage').append(window.PelicanUsage.createSummary(model.file));
+    const stage = panel.querySelector('.stage');
     stage.dataset.file = model.file;
-    stage.replaceChildren(frame);
-    fit(stage);
+    stages.observe(stage);
+    loadFrame(stage, model);
+    return panel;
   }
 
+  // Selecting a pair must not restart any animation or change the ranked order.
   function renderPair() {
-    slots.forEach(slot => renderPanel(slot));
-    if (state.b) {
-      drawChart();
-      $('compare-link').href = previewUrl(state.a, state.b);
+    if (!state.b) return;
+    for (const slot of slots) {
+      const pick = $('pick-' + slot);
+      pick.value = state[slot].file;
+      pick.previousElementSibling.textContent = state[slot].label;
     }
+    state.ranked.forEach((item, index) => {
+      const panel = $('panels').children[index];
+      const slot = item === state.a ? 'A' : item === state.b ? 'B' : '';
+      panel.dataset.slot = slot;
+      panel.querySelector('.work-meta').dataset.slot = slot;
+      panel.setAttribute('aria-label', slot ? '画面 ' + slot + '，' + item.name : item.name);
+    });
+    drawChart();
+    $('compare-link').href = previewUrl(state.a, state.b);
   }
 
   function selectFile(slot, file) {
@@ -165,18 +164,22 @@
 
   function showGroup(params) {
     state = selection(groups, params);
-    const { items, company, b } = state;
+    const { items, ranked, company, b } = state;
     $('company').value = company;
     populateSeries();
-    $('one-work').hidden = Boolean(b);
+    $('comparison-title').textContent = b ? '版本对比' : '单版预览';
+    $('order').textContent = b ? ranked.length + ' 个版本 · 按全站质量排名' : '目前只收录了这一部作品';
+    $('restart').textContent = b ? '全部重播' : '重新播放';
     $('trend').hidden = $('compare-bar').hidden = !b;
+    stages.disconnect();
     $('panels').classList.toggle('single-work', !b);
+    $('panels').replaceChildren(...ranked.map(createPanel));
     $('range').textContent = items.length + ' 部作品';
     $('points').replaceChildren(...(b ? items.map(makePoint) : []));
     $('points').style.setProperty('--count', items.length);
     for (const slot of slots) {
       const pick = $('pick-' + slot);
-      pick.replaceChildren(...items.map(item => new Option(item.name, item.file)));
+      pick.replaceChildren(...ranked.map(item => new Option('#' + item.rank + ' ' + item.label, item.file)));
       pick.disabled = !b;
     }
     renderPair();
@@ -210,11 +213,15 @@
     renderPair();
     save();
   });
-  $('restart').addEventListener('click', () => slots.forEach(slot => renderPanel(slot, true)));
+  for (const slot of slots) {
+    $('pick-' + slot).addEventListener('change', event => selectFile(slot, event.target.value));
+  }
+  $('restart').addEventListener('click', () => {
+    state.ranked.forEach((item, index) => loadFrame($('panels').children[index].querySelector('.stage'), item));
+  });
   const restore = () => showGroup(new URLSearchParams(location.hash.slice(1)));
   $('review-date').textContent = '评审于 ' + window.PELICAN_RANKING.reviewedAt;
   populateCompanies();
-  slots.forEach(createPanel);
   restore();
   new ResizeObserver(sizeChart).observe($('chart'));
   window.addEventListener('hashchange', restore);

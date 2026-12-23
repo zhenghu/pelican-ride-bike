@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按公司和模型系列浏览鹈鹕骑自行车作品，查看动画评分的变化，并排比较不同版本。">
+  <meta name="description" content="按公司和模型系列查看动画评分走势，按全站质量排名并排比较全部版本。">
   <title>Pelican Bicycle · 模型演进</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=model-evolution-1">
-  <link rel="stylesheet" href="../assets/css/evolution.css?v=1">
+  <link rel="stylesheet" href="../assets/css/evolution.css?v=ranked-2">
   <script src="../data/generated/models.js?v=quality-ranking-20261222" defer></script>
   <script src="../data/generated/usage-data.js?v=usage-20261222" defer></script>
   <script src="../assets/js/usage.js?v=cny-cost-1" defer></script>
-  <script src="../assets/js/preview.js?v=astra62-fit-1" defer></script>
-  <script src="../assets/js/evolution-data.js?v=1" defer></script>
-  <script src="../assets/js/evolution.js?v=1" defer></script>
+  <script src="../assets/js/preview.js?v=sol6-fit-1" defer></script>
+  <script src="../assets/js/evolution-data.js?v=ranked-2" defer></script>
+  <script src="../assets/js/evolution.js?v=ranked-2" defer></script>
 </head>
 <body>
   <header class="topbar topbar-nav">
@@ -57,13 +57,23 @@
         <span>按动画创建日期排列，同日按名称排序。</span><span>点选版本切换 B，选中 A 可交换两版。</span>
       </div>
     </section>
-    <p id="one-work" hidden>目前只收录了这一部作品，暂时无法对比。</p>
-    <section aria-label="作品对比">
-      <div class="compare-bar" id="compare-bar" hidden>
-        <h2>版本对比</h2>
-        <p id="difference" role="status"></p>
-        <button type="button" class="quiet-button" id="reset-pair">对比首尾</button>
+    <section aria-labelledby="comparison-title">
+      <header class="comparison-heading">
+        <h2 id="comparison-title">版本对比</h2>
+        <span id="order"></span>
         <button type="button" class="quiet-button" id="restart">同时重播</button>
+      </header>
+      <div class="compare-bar" id="compare-bar" hidden>
+        <label class="pair-picker">
+          <span class="slot">A</span>
+          <span class="pick-field"><span class="pick-label" aria-hidden="true"></span><select id="pick-a" class="pick" aria-label="画面 A 的模型版本"></select></span>
+        </label>
+        <label class="pair-picker">
+          <span class="slot">B</span>
+          <span class="pick-field"><span class="pick-label" aria-hidden="true"></span><select id="pick-b" class="pick" aria-label="画面 B 的模型版本"></select></span>
+        </label>
+        <p id="difference" role="status"></p>
+        <button type="button" class="quiet-button" id="reset-pair">最早与最新</button>
         <a id="compare-link">放大对比 ↗</a>
       </div>
       <div id="panels" class="previews"></div>
@@ -76,12 +86,9 @@
   <template id="panel-template">
     <article class="preview-panel">
       <header class="panel-header">
-        <span class="slot"></span>
+        <span class="rank-number"></span>
         <div class="panel-heading">
-          <div class="pick-field">
-            <span class="pick-label" aria-hidden="true"></span>
-            <select class="pick"></select>
-          </div>
+          <h3></h3>
           <p class="work-meta"></p>
         </div>
         <a class="single-link">单版预览 ↗</a>
